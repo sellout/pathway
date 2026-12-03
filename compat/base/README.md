@@ -18,7 +18,7 @@ For each underlying module, there are three modules here:
 
 If you are migrating to Pathway, the quickest route is to add `.Pathway` to the modules that are provided here, ignoring the `.Thin` and `.Overlay` modules.
 
-The `.Thin` modules are useful when providing other wrappers (see [pathway-system]() for an example of this).
+The `.Thin` modules are useful when providing other wrappers (see [`System.Directory.Caught`](https://github.com/sellout/pathway/blob/main/compat/directory/src/System/Directory/Caught.hs) for an example of this).
 
 ### licensing
 
