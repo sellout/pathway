@@ -71,6 +71,12 @@ if impl(ghc == 9.4.1)
     -- versions, so use the `Cabal` that ships with it.
     any.Cabal installed,
 
+if os(windows)
+  constraints:
+    -- old-time 1.1.0.0 and 1.1.0.1 ship an `HsTimeConfig.h` generated on Unix,
+    -- which claims `struct tm` has `tm_zone`, so they fail to build on Windows.
+    old-time >= 1.1.0.2,
+
 tests: True
 
 packages:
