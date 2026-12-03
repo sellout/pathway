@@ -207,9 +207,9 @@ library
     pathway-internal ^>= {0.0.1},
     template-haskell ^>= {2.16.0, 2.17.0, 2.18.0, 2.19.0, 2.20.0, 2.21.0, 2.22.0, 2.23.0, 2.24.0},
     text ^>= {1.2.3, 2.0.2, 2.1},
-    yaya ^>= {0.6.2, 0.7.0},
-    yaya-containers ^>= {0.1.2, 0.2.0},
-    yaya-unsafe ^>= {0.4.1, 0.5.0},
+    yaya ^>= {0.6.2, 0.7.0, 1.0.0},
+    yaya-containers ^>= {1.0.0},
+    yaya-unsafe ^>= {0.5.0, 1.0.0},
   exposed-modules:
     Data.Path
     Data.Path.Directory

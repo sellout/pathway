@@ -120,40 +120,24 @@ in
           else {}
         )
         // (
-          ## These versions haven’t yet made it into Stackage.
-          if final.lib.versionAtLeast hprev.ghc.version "9.12"
-          then {
-            yaya = hfinal.callHackageDirect {
-              pkg = "yaya";
-              ver = "0.7.0.0";
-              sha256 = "i5YBaKC/30AIj/cSbkEfvYTOfiexD6hoiOOFRVJPJK8=";
-            } {};
-
-            yaya-containers = hfinal.callHackageDirect {
-              pkg = "yaya-containers";
-              ver = "0.2.0.0";
-              sha256 = "5q61J7IAfGkOUFJSwU4Leqa/+z7vFdeAOsWXrsuXw1k=";
-            } {};
-
-            yaya-hedgehog = hfinal.callHackageDirect {
-              pkg = "yaya-hedgehog";
-              ver = "0.4.0.0";
-              sha256 = "NIZVfKf2WscmnxDTBgRVZZIQ+Bpzg2mZO9VKOzt5V5w=";
-            } {};
-
-            yaya-quickcheck = hfinal.callHackageDirect {
-              pkg = "yaya-quickcheck";
-              ver = "0.3.0.0";
-              sha256 = "Z0OPGZmJ1YnMkud5Y4yC6vud+pl1GgRX1/m2ZiQiLGA=";
-            } {};
-
-            yaya-unsafe = hfinal.callHackageDirect {
-              pkg = "yaya-unsafe";
-              ver = "0.5.0.0";
-              sha256 = "Xy+ptpJTHyD0+0lvQ9shm4tB/q86tHIF15vCez/jxL0=";
-            } {};
+          ## Nixpkgs 26.11 has the original yaya 1.0 releases, which cap
+          ## `doctest` below 0.25 and require `Cabal >= 3.10.3` for `Setup`.
+          ## Their second Hackage revisions relax both.
+          ##
+          ## TODO: Remove this once Nixpkgs has those revisions.
+          builtins.mapAttrs
+          (name: editedCabalFile:
+            final.haskell.lib.overrideCabal hprev.${name} {
+              revision = "2";
+              inherit editedCabalFile;
+            })
+          {
+            yaya = "036zjqg1vg8f5s4adml3c74ik9k31d0i2kkdhbnfj0n7hgp6kabf";
+            yaya-containers = "02ia0myx0rrg88qaawbmp8rwknfyjsx6pxrjizrjmjgzfvvjk26r";
+            yaya-hedgehog = "168bkf5lpsa5vbsbz749qn543gl3sgv7mhsi01yryd41vkg8lb6j";
+            yaya-quickcheck = "1l31xqxik9bx4n5pwf9dfrcq18973ppi06bp7vnr8nsq3sh0pwh4";
+            yaya-unsafe = "149q9z76kdicbgzghfv70qn28c2fda46vxb32dwchha3m0ybvxaa";
           }
-          else {}
         );
     };
 
