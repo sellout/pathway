@@ -3,7 +3,8 @@
     {
       "description": "Type-safe system-independent file path library.",
       "name": "pathway",
-      "repo": "sellout/pathway",
+      "owner": "sellout",
+      "repo": "pathway",
       "summary": "Type-safe system-independent file path library",
     },
   "type": { "name": "haskell" },
