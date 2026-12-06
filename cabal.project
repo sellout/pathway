@@ -21,9 +21,8 @@ constraints:
   path >= 0.8.0,
   -- earlier versions use -fpackage-trust, which causes no end of trouble
   yaya >= 0.6.2.2,
-  -- earlier versions use -fpackage-trust, which causes no end of trouble
-  -- later versions change constructors and aren’t yet available in Nix
-  yaya-containers >= 0.1.2.1 && <1.0.0.0,
+  -- earlier versions use different constructors
+  yaya-containers >= 1.0.0.0,
   -- earlier versions use -fpackage-trust, which causes no end of trouble
   yaya-quickcheck >= 0.2.0.2,
   -- earlier versions use -fpackage-trust, which causes no end of trouble
@@ -71,6 +70,12 @@ if impl(ghc == 9.4.1)
     -- GHC 9.4.1’s specialiser panics when compiling newer `Cabal-syntax`
     -- versions, so use the `Cabal` that ships with it.
     any.Cabal installed,
+
+if os(windows)
+  constraints:
+    -- old-time 1.1.0.0 and 1.1.0.1 ship an `HsTimeConfig.h` generated on Unix,
+    -- which claims `struct tm` has `tm_zone`, so they fail to build on Windows.
+    old-time >= 1.1.0.2,
 
 tests: True
 
